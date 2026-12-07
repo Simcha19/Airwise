@@ -1,0 +1,64 @@
+:root[data-theme="dark"]{--ink:#EEF0FF;--mut:#9CA3D0;--bg:#0B0F24;--card:#151A38;--line:#2A315C}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] .ghost,
+:root[data-theme="dark"] .google,
+:root[data-theme="dark"] .results,
+:root[data-theme="dark"] .chip{background:var(--card);color:var(--ink)}
+:root[data-theme="dark"] .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:root[data-theme="dark"] code{background:#232a58}
+.page{position:relative;overflow:hidden;min-height:100vh}
+.page::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 45% at 12% 0%,color-mix(in srgb,var(--band,transparent) 26%,transparent),transparent 70%)}
+.blob{position:absolute;top:140px;right:-140px;width:380px;height:380px;border-radius:50%;pointer-events:none;
+  background-color:var(--band,transparent);opacity:.22;filter:blur(90px);transition:background-color .6s ease}
+.app.wide{position:relative;z-index:1;max-width:1040px}
+
+/* Header */
+.brand{display:flex;align-items:center;gap:.6rem;font-size:1.9rem}
+header{justify-content:space-between}
+.menu{position:relative}
+.avatar{list-style:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;user-select:none}
+.avatar::-webkit-details-marker{display:none}
+.menu-panel{position:absolute;right:0;top:52px;z-index:5;min-width:220px;padding:.5rem;background:var(--card);
+  border:1.5px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.menu-name{margin:0;padding:.5rem .75rem;color:var(--mut);font-size:.9rem;overflow-wrap:anywhere}
+.menu-panel button{display:block;width:100%;text-align:left;padding:.65rem .75rem;background:none;border:0;border-radius:8px;color:var(--ink)}
+.menu-panel button:hover{background:var(--bg)}
+
+/* Search + chips */
+.search input,.primary,.ghost{min-height:52px;border-radius:14px}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1.1rem;transition:transform .15s ease}
+.chip:hover{transform:translateY(-2px)}
+.dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+
+/* Layout */
+.dash{display:grid;grid-template-columns:1.2fr 1fr;gap:1.25rem;align-items:start;margin-top:1rem}
+.dash .reading,.dash .card{margin-top:0}
+.side{display:grid;gap:1.25rem}
+@media(max-width:820px){.dash{grid-template-columns:1fr}}
+
+/* Main reading card */
+.reading{padding:2rem;border-radius:28px;box-shadow:0 30px 60px -34px var(--band)}
+.aqi{font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:.4rem 1rem;border-radius:99px;background:color-mix(in srgb,var(--fg) 14%,transparent)}
+.gauge{position:relative;height:12px;border-radius:99px;margin:1.75rem 0;
+  background:linear-gradient(90deg,#22c55e 0%,#ffd60a 20%,#fb923c 40%,#ef4444 60%,#a855f7 80%,#7f1d1d 100%);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--fg) 25%,transparent)}
+.gauge i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--fg);transform:translate(-50%,-50%)}
+.tips{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:.6rem}
+.tips li{display:flex;gap:.7rem;align-items:baseline;max-width:52ch}
+
+/* Pollutant bars */
+.pol+.pol{margin-top:.9rem}
+.pol-top{display:flex;justify-content:space-between;margin-bottom:.35rem;font-weight:600}
+.pol-track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.pol-fill{height:100%;border-radius:99px;background:var(--band,var(--blue));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+
+/* Loading skeleton */
+.skeleton{margin-top:1rem;background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:2rem;display:grid;gap:1.2rem}
+.sk{border-radius:12px;background:linear-gradient(90deg,var(--line) 25%,var(--bg) 50%,var(--line) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.sk-s{height:18px;width:35%}.sk-xl{height:110px;width:50%}.sk-m{height:28px;width:30%}.sk-l{height:52px;width:70%}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}.chip,.pol-fill,.blob{transition:none}}
+

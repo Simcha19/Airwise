@@ -1,0 +1,105 @@
+/* Dashboard motion. Only adds animation; it doesn't change your layout or colours. */
+@keyframes dm-up { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+@keyframes dm-down { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:none; } }
+@keyframes dm-pop { from { opacity:0; transform:scale(.8); } to { opacity:1; transform:none; } }
+@keyframes dm-num { from { opacity:0; transform:translateY(14px) scale(.9); } to { opacity:1; transform:none; } }
+@keyframes dm-rise { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+@keyframes dm-grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes dm-drift { from { translate:0 0; } to { translate:34px -26px; } }
+@keyframes dm-wobble { 0%,100% { rotate:0deg; } 25% { rotate:-10deg; } 75% { rotate:10deg; } }
+@keyframes dm-bob { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+@keyframes dm-ping { 0% { box-shadow:0 0 0 0 rgba(255,255,255,.55); } 100% { box-shadow:0 0 0 12px rgba(255,255,255,0); } }
+
+/* page and header */
+.page .blob { animation:dm-drift 14s ease-in-out infinite alternate; }
+.page .app > header { animation:dm-down .5s ease backwards; }
+.page .search { animation:dm-up .5s ease .08s backwards; }
+.page .results li { animation:dm-up .3s ease backwards; }
+.page .results li:nth-child(2) { animation-delay:.05s; } .page .results li:nth-child(3) { animation-delay:.1s; } .page .results li:nth-child(4) { animation-delay:.15s; } .page .results li:nth-child(5) { animation-delay:.2s; }
+
+/* saved city chips */
+.page .chips .chip { animation:dm-pop .4s cubic-bezier(.3,1.4,.5,1) backwards; transition:translate .2s ease; }
+.page .chips .chip:nth-child(2) { animation-delay:.07s; } .page .chips .chip:nth-child(3) { animation-delay:.14s; } .page .chips .chip:nth-child(4) { animation-delay:.21s; } .page .chips .chip:nth-child(5) { animation-delay:.28s; }
+.page .chips .chip:hover { translate:0 -3px; }
+.page .chips .dot { animation:dm-ping 2.4s ease-out infinite; }
+
+/* tool tiles */
+.xt { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:18px 0 6px; }
+.xt-tile { display:flex; align-items:center; gap:14px; padding:14px 16px; border-radius:16px; color:inherit; text-decoration:none;
+  background:rgba(127,127,127,.12); background:color-mix(in srgb, currentColor 7%, transparent);
+  border:1px solid rgba(127,127,127,.28); border:1px solid color-mix(in srgb, currentColor 16%, transparent);
+  animation:dm-up .5s ease backwards; animation-delay:calc(.15s + var(--i) * .08s); transition:translate .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.xt-tile:hover { translate:0 -4px; box-shadow:0 10px 26px rgba(0,0,0,.22); border-color:var(--blue,#1d3fdc); }
+.xt-tile:active { translate:0 -1px; }
+.xt-tile:focus-visible { outline:2px solid var(--blue,#1d3fdc); outline-offset:3px; }
+.xt-ic { flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:14px; font-size:1.5rem; background:var(--blue,#1d3fdc); }
+.xt-tile:hover .xt-ic { animation:dm-wobble .6s ease; }
+.xt-tx { display:grid; gap:2px; min-width:0; flex:1; }
+.xt-tx b { font-size:1.02rem; }
+.xt-tx small { opacity:.7; font-size:.8rem; line-height:1.3; }
+.xt-go { opacity:.5; transition:translate .2s ease, opacity .2s ease; }
+.xt-tile:hover .xt-go { translate:5px 0; opacity:1; }
+
+/* main reading card */
+.page .reading { animation:dm-up .6s ease .1s backwards; transition:background-color .7s ease, color .7s ease; }
+.page .reading .city { animation:dm-up .5s ease .2s backwards; }
+.page .reading .updated { animation:dm-up .5s ease .26s backwards; }
+.page .reading .aqi { animation:dm-num .7s cubic-bezier(.2,1,.3,1) .3s backwards; }
+.page .reading .pill { animation:dm-pop .5s cubic-bezier(.3,1.4,.5,1) .55s backwards; }
+.page .reading .pill > span { display:inline-block; animation:dm-wobble 3.5s ease-in-out 1.5s infinite; }
+.page .reading .gauge i { animation:dm-pop .6s cubic-bezier(.3,1.5,.5,1) .7s backwards; transition:left 1s cubic-bezier(.3,1.3,.5,1); }
+.page .reading .advice { animation:dm-up .5s ease .75s backwards; }
+.page .reading .small { animation:dm-up .5s ease .85s backwards; }
+.page .reading .tips li { animation:dm-up .5s ease backwards; }
+.page .reading .tips li:nth-child(1) { animation-delay:.9s; } .page .reading .tips li:nth-child(2) { animation-delay:1s; } .page .reading .tips li:nth-child(3) { animation-delay:1.1s; } .page .reading .tips li:nth-child(4) { animation-delay:1.2s; }
+.page .reading .actions { animation:dm-up .5s ease 1.2s backwards; }
+.page .legend[open] ul li { animation:dm-up .35s ease backwards; }
+.page .legend[open] ul li:nth-child(2) { animation-delay:.05s; } .page .legend[open] ul li:nth-child(3) { animation-delay:.1s; } .page .legend[open] ul li:nth-child(4) { animation-delay:.15s; } .page .legend[open] ul li:nth-child(5) { animation-delay:.2s; } .page .legend[open] ul li:nth-child(6) { animation-delay:.25s; }
+
+/* side cards, pollutants and charts */
+.page .side .card { animation:dm-up .6s ease backwards; }
+.page .side .card:nth-child(1) { animation-delay:.25s; } .page .side .card:nth-child(2) { animation-delay:.4s; } .page .side .card:nth-child(3) { animation-delay:.55s; }
+.page .pol { animation:dm-up .5s ease backwards; }
+.page .pol:nth-of-type(1) { animation-delay:.4s; } .page .pol:nth-of-type(2) { animation-delay:.5s; } .page .pol:nth-of-type(3) { animation-delay:.6s; } .page .pol:nth-of-type(4) { animation-delay:.7s; }
+.page .pol-fill { transform-origin:left center; animation:dm-grow 1s cubic-bezier(.3,1,.4,1) .6s backwards; transition:width .8s ease; }
+.page .pol .over { animation:dm-bob 2.2s ease-in-out infinite; display:inline-block; margin-left:.4em; }
+.page .bars .bar span { transform-origin:bottom center; animation:dm-rise .7s cubic-bezier(.3,1,.4,1) .3s backwards; transition:height .6s ease; }
+.page .bars .bar:nth-child(1) span { animation-delay:0.28s; }
+.page .bars .bar:nth-child(2) span { animation-delay:0.31s; }
+.page .bars .bar:nth-child(3) span { animation-delay:0.34s; }
+.page .bars .bar:nth-child(4) span { animation-delay:0.37s; }
+.page .bars .bar:nth-child(5) span { animation-delay:0.40s; }
+.page .bars .bar:nth-child(6) span { animation-delay:0.43s; }
+.page .bars .bar:nth-child(7) span { animation-delay:0.46s; }
+.page .bars .bar:nth-child(8) span { animation-delay:0.49s; }
+.page .bars .bar:nth-child(9) span { animation-delay:0.52s; }
+.page .bars .bar:nth-child(10) span { animation-delay:0.55s; }
+.page .bars .bar:nth-child(11) span { animation-delay:0.58s; }
+.page .bars .bar:nth-child(12) span { animation-delay:0.61s; }
+.page .bars .bar:nth-child(13) span { animation-delay:0.64s; }
+.page .bars .bar:nth-child(14) span { animation-delay:0.67s; }
+.page .bars .bar:nth-child(15) span { animation-delay:0.70s; }
+.page .bars .bar:nth-child(16) span { animation-delay:0.73s; }
+.page .bars .bar:nth-child(17) span { animation-delay:0.76s; }
+.page .bars .bar:nth-child(18) span { animation-delay:0.79s; }
+.page .bars .bar:nth-child(19) span { animation-delay:0.82s; }
+.page .bars .bar:nth-child(20) span { animation-delay:0.85s; }
+.page .bars .bar:nth-child(21) span { animation-delay:0.88s; }
+.page .bars .bar:nth-child(22) span { animation-delay:0.91s; }
+.page .bars .bar:nth-child(23) span { animation-delay:0.94s; }
+.page .bars .bar:nth-child(24) span { animation-delay:0.97s; }
+.page .bars .bar:hover span { filter:brightness(1.15); }
+.page .seg button { transition:background-color .25s ease, color .25s ease, translate .2s ease; }
+.page .seg button:hover { translate:0 -2px; }
+
+/* buttons and misc */
+.page button:not(:disabled) { transition:translate .15s ease, background-color .2s ease, opacity .2s ease; }
+.page .primary:hover, .page .ghost:hover, .page .toggle:hover, .page .icon-btn:hover { translate:0 -2px; }
+.page .primary:active, .page .ghost:active, .page .toggle:active, .page .icon-btn:active, .page .chip:active { translate:0 1px; }
+.page .avatar { transition:rotate .3s ease; } .page .avatar:hover { rotate:8deg; }
+.page .empty b { display:inline-block; animation:dm-bob 2.6s ease-in-out infinite; }
+.page .empty { animation:dm-up .6s ease .2s backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page *::before, .page *::after, .xt, .xt * { animation:none !important; transition:none !important; }
+}
